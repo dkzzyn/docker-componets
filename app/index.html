@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Web · Docker + Apache</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="logo" href="#">docker<span>·</span>apache</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#stack">Stack</a>
+        <a href="#demo">Demo</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Hello World evoluído</p>
+        <h1>
+          Aplicação web servida por
+          <span class="gradient">Apache httpd</span>
+          em container.
+        </h1>
+        <p class="lead">
+          Este projeto usa Docker Compose para subir o servidor, com os arquivos
+          estáticos montados por volume — ideal para portfólio e estudos.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btn-surprise">
+            Surpreenda-me
+          </button>
+          <a class="btn btn-ghost" href="#stack">Ver detalhes</a>
+        </div>
+        <p class="hint" id="hint-text" role="status"></p>
+      </section>
+
+      <section id="sobre" class="section">
+        <h2>Sobre o desafio</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Docker Compose</h3>
+            <p>
+              O arquivo <code>docker-compose.yml</code> define o serviço
+              <code>httpd</code>, expõe a porta 80 do container na
+              <strong>8080</strong> do host e monta a pasta
+              <code>app/</code> em <code>/usr/local/apache2/htdocs</code>.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Apache</h3>
+            <p>
+              Imagem oficial leve (<code>alpine</code>). Qualquer alteração em
+              <code>app/</code> aparece no navegador após atualizar a página —
+              sem rebuild da imagem.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Front-end</h3>
+            <p>
+              HTML semântico, CSS com variáveis e layout responsivo, e JavaScript
+              para pequenas interações — demonstração de uma página completa, não
+              só um título.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="stack" class="section section-alt">
+        <h2>Outras formas de servir HTML</h2>
+        <ul class="stack-list">
+          <li>
+            <strong>Python:</strong>
+            <code>python3 -m http.server 8000</code> na pasta do site.
+          </li>
+          <li>
+            <strong>Node.js:</strong>
+            pacotes como <code>serve</code> ou <code>http-server</code>.
+          </li>
+          <li>
+            <strong>Nginx:</strong>
+            outro container Docker com volume para os mesmos arquivos estáticos.
+          </li>
+        </ul>
+      </section>
+
+      <section id="demo" class="section">
+        <h2>Contador & tema</h2>
+        <div class="demo-panel">
+          <p>
+            Cliques nesta sessão:
+            <span class="mono" id="click-count">0</span>
+          </p>
+          <button type="button" class="btn btn-secondary" id="btn-theme">
+            Alternar tema
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Projeto educacional · Suba para o GitHub e compartilhe no seu portfólio.
+      </p>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
